@@ -10,7 +10,7 @@ export const registerUser =createAsyncThunk("users/registerUser",
     async(userData)=>
     {
         try{
-            const response = await axios.post(`https://postit-app-server-jfxm.onrender.com`,{
+            const response = await axios.post(`https://postit-app-server-jfxm.onrender.com/registerUser`,{
                 name:userData.name,
                 email:userData.email,
                 password:userData.password,
@@ -29,7 +29,7 @@ export const registerUser =createAsyncThunk("users/registerUser",
 export const login=createAsyncThunk("users/login", async(userData)=>
 {
     try{
-        const response= await axios.post(`https://postit-app-server-jfxm.onrender.com`,
+        const response= await axios.post(`https://postit-app-server-jfxm.onrender.com/login`,
             {
                 email:userData.email,
                 password:userData.password,
@@ -50,7 +50,7 @@ export const login=createAsyncThunk("users/login", async(userData)=>
 
 export const logout=createAsyncThunk("/users/logout",async()=>{
     try{
-        const response= await axios.post(`https://postit-app-server-jfxm.onrender.com`);
+        const response= await axios.post(`https://postit-app-server-jfxm.onrender.com/logout`);
     }catch(error){
 
     }
@@ -61,7 +61,7 @@ export const updateUserProfile = createAsyncThunk(
     "user/updateUserProfile", async(userData,thunkAPI)=>{
         try{
             const response = await axios.put(
-                `http://localhost:3001/updateUserProfile/${userData.email}`,
+                `https://postit-app-server-jfxm.onrender.com/updateUserProfile/${userData.email}`,
                 userData                    
 
             );
