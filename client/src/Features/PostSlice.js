@@ -12,7 +12,7 @@ const initialState = {
 
   export const savePost = createAsyncThunk("posts/savePost", async (postData) => {
     try {
-      const response = await axios.post('http://localhost:3001/savePost', {
+      const response = await axios.post(`https://postit-app-server-jfxm.onrender.com/savePost`, {
         postMsg: postData.postMsg,
         email: postData.email,
       });
@@ -26,7 +26,7 @@ const initialState = {
 
   export const getPosts = createAsyncThunk("post/getPosts",async()=>{
     try{
-        const response = await axios.get("http://localhost:3001/getPosts");
+        const response = await axios.get(`https://postit-app-server-jfxm.onrender.com/getPosts`);
         console.log(response);
         return response.data.posts;
         
@@ -40,7 +40,7 @@ const initialState = {
     "post/deletePost",async(postId)=>{
       try{
         const response = await axios.delete(
-          `http://localhost:3001/deletePost/${postId}`
+          `https://postit-app-server-jfxm.onrender.com/deletePost/${postId}`
         );
         const post = response.data.post; 
         return post;
